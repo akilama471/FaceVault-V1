@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - FaceVault Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>FaceVault Documentation</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="api_docs.html">API Docs</a>
+        <a href="packages.html">Packages</a>
+        <a href="installation.html">Installation</a>
+        <a href="usage.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+    </nav>
+
+    <div class="container">
+        <h2>API Documentation</h2>
+        <p>The FaceVault API provides programmatic access to file management and user authentication features. Note that
+            most endpoints require authentication.</p>
+
+        <h3>Authentication & User</h3>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-post">POST</span>/api/register</h4>
+            <p>Register a new user.</p>
+            <p><strong>Body:</strong> JSON</p>
+            <pre>{
+  "username": "user123",
+  "password": "securePassword"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-post">POST</span>/api/login</h4>
+            <p>Authenticate a user.</p>
+            <p><strong>Body:</strong> JSON</p>
+            <pre>{
+  "username": "user123",
+  "password": "securePassword"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-post">POST</span>/api/user/keys</h4>
+            <p>Update user's public and wrapped private keys.</p>
+            <p><strong>headers:</strong> <code>Cookie: connect.sid=...</code> (Auth required)</p>
+            <p><strong>Body:</strong> JSON</p>
+            <pre>{
+  "publicKey": "base64_string",
+  "wrappedPrivateKey": "base64_string",
+  "faceEnrolled": true
+}</pre>
+        </div>
+
+        <h3>File Operations</h3>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-post">POST</span>/api/files/upload</h4>
+            <p>Upload an encrypted file. Requires <code>multipart/form-data</code>.</p>
+            <table class="params-table">
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>file</td>
+                    <td>File</td>
+                    <td>The encrypted file blob.</td>
+                </tr>
+                <tr>
+                    <td>originalName</td>
+                    <td>String</td>
+                    <td>Original filename.</td>
+                </tr>
+                <tr>
+                    <td>encryptedAESKey</td>
+                    <td>String</td>
+                    <td>AES key encrypted with user's public key.</td>
+                </tr>
+                <tr>
+                    <td>fileIv</td>
+                    <td>String</td>
+                    <td>Initialization Vector for the file.</td>
+                </tr>
+                <tr>
+                    <td>autoDelete</td>
+                    <td>Boolean</td>
+                    <td>Whether to auto-delete after access.</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-get">GET</span>/api/files</h4>
+            <p>Retrieve a list of all files uploaded by the authenticated user.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-get">GET</span>/api/files/:id/download</h4>
+            <p>Download a specific file. Returns the encrypted file blob.</p>
+            <p><strong>Parameters:</strong> <code>id</code> (File ID)</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-delete">DELETE</span>/api/files/:id</h4>
+            <p>Permanently delete a file.</p>
+            <p><strong>Parameters:</strong> <code>id</code> (File ID)</p>
+        </div>
+
+        <h3>Statistics</h3>
+
+        <div class="endpoint">
+            <h4><span class="api-method method-get">GET</span>/api/stats</h4>
+            <p>Get usage statistics for the user (total files, total size).</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 FaceVault Project. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

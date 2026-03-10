@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usage Guide - FaceVault Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Usage Guide</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="api_docs.html">API Docs</a>
+        <a href="packages.html">Packages</a>
+        <a href="installation.html">Installation</a>
+        <a href="usage.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+    </nav>
+
+    <div class="container">
+        <h2>1. User Registration & Face Enrollment</h2>
+        <p>To start using FaceVault, you need to create an account and enroll your face data.</p>
+        <ol>
+            <li>Navigate to the registration page.</li>
+            <li>Enter your desired username and password.</li>
+            <li><strong>Face Enrollment:</strong> The system will prompt you to enable your camera. Follow the on-screen
+                instructions to capture your face from different angles. This creates a unique biometric template for
+                your account.</li>
+        </ol>
+        <div class="note">
+            <strong>Privacy Note:</strong> Your raw face images are <strong>never</strong> stored or sent to the server.
+            Only a mathematical representation (descriptor) is stored locally on your device.
+        </div>
+
+        <h2>2. Logging In</h2>
+        <p>Logging in requires two factors: your password and your face.</p>
+        <ol>
+            <li>Enter your username and password.</li>
+            <li><strong>Face Verification:</strong> The system will activate your camera to verify your identity. This
+                unlocks your private encryption key stored on your device.</li>
+        </ol>
+
+        <h2>3. Encrypting & Uploading Files</h2>
+        <p>Once logged in, you can securely store files.</p>
+        <ol>
+            <li>Click on the "Upload" button.</li>
+            <li>Select a file from your computer.</li>
+            <li>The file is <strong>encrypted locally</strong> using a random AES key.</li>
+            <li>The AES key is encrypted with your public key.</li>
+            <li>The encrypted file and key are sent to the server.</li>
+        </ol>
+
+        <h2>4. Decrypting & Downloading Files</h2>
+        <p>To retrieve your files:</p>
+        <ol>
+            <li>Click the "Download" or "Decrypt" button next to a file.</li>
+            <li>The server sends the encrypted file and key to your browser.</li>
+            <li><strong>Face Authentication:</strong> You may be asked to verify your face again to unlock your private
+                key.</li>
+            <li>Your private key decrypts the file's AES key.</li>
+            <li>The AES key decrypts the file content, and the download begins.</li>
+        </ol>
+
+        <h2>Troubleshooting Common Issues</h2>
+        <h3>Camera Access Denied</h3>
+        <p>If the application cannot access your camera:</p>
+        <ul>
+            <li>Ensure you have granted camera permissions to the browser.</li>
+            <li>Check if another application is using the camera.</li>
+            <li>Reload the page and try again.</li>
+        </ul>
+
+        <h3>Decryption Failed</h3>
+        <p>If decryption fails, it might be because:</p>
+        <ul>
+            <li>You are trying to access the file from a different device where your face data/private key is not
+                stored.</li>
+            <li>The face verification failed (try better lighting).</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 FaceVault Project. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

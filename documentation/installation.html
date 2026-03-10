@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation - FaceVault Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Installation Guide</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="api_docs.html">API Docs</a>
+        <a href="packages.html">Packages</a>
+        <a href="installation.html">Installation</a>
+        <a href="usage.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+    </nav>
+
+    <div class="container">
+        <h2>Prerequisites</h2>
+        <p>Before you begin, ensure you have the following installed on your system:</p>
+        <ul>
+            <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v20 or higher recommended)</li>
+            <li><a href="https://www.postgresql.org/" target="_blank">PostgreSQL</a> (Local or Cloud instance like
+                Neon.tech)</li>
+            <li>Git</li>
+        </ul>
+
+        <h2>Step 1: Clone the Repository</h2>
+        <pre><code>git clone <repository-url>
+cd FaceVault</code></pre>
+
+        <h2>Step 2: Install Dependencies</h2>
+        <p>Install the project dependencies using npm:</p>
+        <pre><code>npm install</code></pre>
+
+        <h2>Step 3: Environment Configuration</h2>
+        <p>Create a <code>.env</code> file in the root directory. You can use the provided <code>.env.example</code> as
+            a template.</p>
+        <pre><code>cp .env.example .env</code></pre>
+
+        <p>Open the <code>.env</code> file and configure your database connection and session secret:</p>
+        <pre><code># Database Configuration
+# For local PostgreSQL
+DATABASE_URL=postgresql://username:password@localhost:5432/database_name
+DATABASE_TYPE=local
+
+# Session Configuration
+SESSION_SECRET=your-secure-random-secret
+
+# Server Configuration
+PORT=3000</code></pre>
+
+        <div class="note">
+            <strong>Note on Rate Limiting:</strong> The server implements rate limiting to protect against abuse:
+            <ul>
+                <li><strong>General API:</strong> 50 requests per 15 minutes per IP.</li>
+                <li><strong>Authentication:</strong> 5 attempts per 15 minutes per IP.</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>Important:</strong> Replace <code>username</code>, <code>password</code>, and
+            <code>database_name</code> with your actual PostgreSQL credentials.
+        </div>
+
+        <h2>Step 4: Database Setup</h2>
+        <p>Push the database schema to your PostgreSQL instance:</p>
+        <pre><code>npm run db:push</code></pre>
+
+        <h2>Step 5: Download Face Recognition Models</h2>
+        <p>Download the required models for face detection and recognition:</p>
+        <pre><code>npm run download-models</code></pre>
+
+        <h2>Step 6: Running the Application</h2>
+
+        <h3>Development Mode</h3>
+        <p>To run the application in development mode with hot-reloading:</p>
+        <pre><code>npm run dev</code></pre>
+        <p>The application will be available at <code>http://localhost:5000</code> (or the port specified in the
+            console).</p>
+
+        <h3>Production Build</h3>
+        <p>To build and start the application for production:</p>
+        <pre><code>npm run build
+npm start</code></pre>
+
+        <h2>Docker Deployment (Optional)</h2>
+        <p>You can also use Docker Compose to run the application:</p>
+        <pre><code>docker-compose up --build</code></pre>
+        <p>This will start both the application and a PostgreSQL database container.</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 FaceVault Project. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

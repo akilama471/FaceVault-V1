@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceVault - Secure File Storage with Face-Based Encryption</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #3498db;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #2c3e50;
+        }
+
+        ul,
+        ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #0dcaf0;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>FaceVault</h1>
+        <p class="tagline">Secure File Storage with Face-Based Encryption</p>
+    </header>
+
+    <section>
+        <h2>Overview</h2>
+        <p>FaceVault is a cutting-edge web application that combines military-grade encryption with biometric face
+            authentication to provide unparalleled security for your sensitive files. Files are encrypted end-to-end on
+            your device before being stored, ensuring that only you can access them using your face as the key.</p>
+
+        <div class="warning">
+            <strong>Important:</strong> This is a demonstration project for educational purposes. While it implements
+            strong security measures, it has not been audited by security professionals. Use at your own risk in
+            production environments.
+        </div>
+    </section>
+
+    <section>
+        <h2>Key Features</h2>
+        <ul>
+            <li>🔐 <strong>End-to-End Encryption</strong>: Files are encrypted client-side before upload using
+                AES-256-GCM</li>
+            <li>👤 <strong>Face-Based Authentication</strong>: Your face acts as the key to unlock your encrypted files
+            </li>
+            <li>🛡️ <strong>Zero-Knowledge Architecture</strong>: Server never sees your private keys or face data</li>
+            <li>📱 <strong>Multi-Device Support</strong>: Works on any modern browser with camera access</li>
+            <li>🚀 <strong>Military-Grade Security</strong>: RSA-OAEP 2048 + AES-GCM 256 encryption</li>
+            <li>🌐 <strong>Self-Hostable</strong>: Run your own instance with Docker</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Installation</h2>
+        <h3>Prerequisites</h3>
+        <ul>
+            <li>Node.js 18+</li>
+            <li>PostgreSQL database (local or cloud-based)</li>
+            <li>Modern web browser with camera access</li>
+        </ul>
+
+        <h3>Quick Setup</h3>
+        <ol>
+            <li>Extract the downloaded package</li>
+            <li>Install dependencies:
+                <pre>npm install</pre>
+            </li>
+            <li>Set up environment variables:
+                <pre>cp .env.example .env
+# Edit .env with your configuration</pre>
+            </li>
+            <li>Start the development server:
+                <pre>npm run dev</pre>
+            </li>
+        </ol>
+
+        <h3>Production Deployment</h3>
+        <p>For production deployment, you can use Docker:</p>
+        <pre>docker-compose up -d</pre>
+
+        <p>Or build and run manually:</p>
+        <pre>npm run build
+npm run start</pre>
+    </section>
+
+    <section>
+        <h2>Configuration</h2>
+        <h3>Environment Variables</h3>
+        <p>Create a <code>.env</code> file in the root directory with the following variables:</p>
+        <pre># Database configuration
+DATABASE_URL=postgresql://username:password@localhost:5432/database_name
+DATABASE_TYPE=local
+
+# Session configuration
+SESSION_SECRET=your_session_secret_here
+
+# Port configuration
+PORT=5000</pre>
+
+        <h3>Database Setup</h3>
+        <p>FaceVault supports two database options:</p>
+        <ul>
+            <li><strong>Local PostgreSQL</strong>: Set <code>DATABASE_TYPE=local</code></li>
+            <li><strong>Neon.tech</strong>: Set <code>DATABASE_TYPE=neon</code></li>
+        </ul>
+
+        <p>Run database migrations:</p>
+        <pre>npm run db:push</pre>
+    </section>
+
+    <section>
+        <h2>Usage</h2>
+        <h3>User Registration</h3>
+        <ol>
+            <li>Navigate to the registration page</li>
+            <li>Enter your email and password</li>
+            <li>Enroll your face through the multi-step process:
+                <ul>
+                    <li>Look straight at the camera</li>
+                    <li>Turn your head slightly left</li>
+                    <li>Turn your head slightly right</li>
+                    <li>Blink naturally</li>
+                    <li>Smile slightly</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>File Upload</h3>
+        <ol>
+            <li>Log in using face authentication</li>
+            <li>Click the "Upload" button</li>
+            <li>Select files to encrypt and upload</li>
+            <li>Files are automatically encrypted before upload</li>
+        </ol>
+
+        <h3>File Access</h3>
+        <ol>
+            <li>Log in using face authentication</li>
+            <li>Browse your files in the file manager</li>
+            <li>Click on any file to decrypt and view/download it</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>Privacy and Legal</h2>
+        <h3>Biometric Data Processing</h3>
+        <p>FaceVault processes biometric data (face images) with the following principles:</p>
+        <ul>
+            <li>All processing occurs locally in your browser</li>
+            <li>No raw face images are transmitted to or stored on servers</li>
+            <li>Only face descriptors (mathematical representations) are stored locally</li>
+            <li>You can delete all biometric data at any time</li>
+        </ul>
+
+        <h3>Compliance</h3>
+        <p>FaceVault complies with major privacy regulations:</p>
+        <ul>
+            <li>GDPR: Explicit consent, data minimization, right to erasure</li>
+            <li>CCPA: Transparency about data collection, deletion rights</li>
+            <li>BIPA: Written policy, consent requirements</li>
+        </ul>
+
+        <div class="warning">
+            <strong>Legal Disclaimer:</strong> By using FaceVault, you explicitly consent to processing of face images
+            for authentication purposes. Always consult with legal professionals to ensure compliance with local
+            regulations when deploying this application.
+        </div>
+    </section>
+
+    <section>
+        <h2>Troubleshooting</h2>
+        <h3>Face Recognition Issues</h3>
+        <p>If face recognition is not working properly:</p>
+        <ul>
+            <li>Ensure good lighting conditions</li>
+            <li>Position your face squarely in the camera frame</li>
+            <li>Follow liveness detection prompts naturally</li>
+            <li>Recalibrate by re-enrolling your face</li>
+        </ul>
+
+        <h3>Browser Compatibility</h3>
+        <p>FaceVault requires a modern browser with:</p>
+        <ul>
+            <li>Web Crypto API support</li>
+            <li>Camera access capabilities</li>
+            <li>IndexedDB support</li>
+        </ul>
+
+        <p>Tested browsers:</p>
+        <ul>
+            <li>Chrome 80+</li>
+            <li>Firefox 74+</li>
+            <li>Safari 14+</li>
+            <li>Edge 80+</li>
+        </ul>
+
+        <h3>Common Issues</h3>
+        <p><strong>Issue</strong>: "Camera access denied"<br>
+            <strong>Solution</strong>: Check browser permissions and allow camera access for the site
+        </p>
+
+        <p><strong>Issue</strong>: "Face not detected"<br>
+            <strong>Solution</strong>: Improve lighting and ensure face is clearly visible
+        </p>
+
+        <p><strong>Issue</strong>: "Encryption failed"<br>
+            <strong>Solution</strong>: Refresh the page and try again
+        </p>
+    </section>
+
+    <section>
+        <h2>Support</h2>
+        <p>For technical support, please refer to:</p>
+        <ul>
+            <li>This documentation</li>
+            <li>The comments section</li>
+        </ul>
+
+        <h3>What's Included in Support</h3>
+        <ul>
+            <li>Assistance with installation and configuration</li>
+            <li>Help with reported bugs and issues</li>
+            <li>Technical questions about features and functionality</li>
+        </ul>
+
+        <h3>What's Not Included in Support</h3>
+        <ul>
+            <li>Custom development or feature requests</li>
+            <li>Installation services on your servers</li>
+            <li>Hosting or server environment issues</li>
+            <li>Modifications beyond the original features</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Updates</h2>
+        <p>All buyers receive free updates that include:</p>
+        <ul>
+            <li>Bug fixes</li>
+            <li>Security patches</li>
+            <li>Compatibility updates</li>
+            <li>Minor feature enhancements</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>FaceVault - Secure File Storage with Face-Based Encryption</p>
+    </footer>
+</body>
+
+</html>

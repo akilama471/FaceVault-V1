@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - FaceVault Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>FaceVault Documentation</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="api_docs.html">API Docs</a>
+    <a href="packages.html">Packages</a>
+    <a href="installation.html">Installation</a>
+    <a href="usage.html">Usage Guide</a>
+    <a href="architecture.html">Architecture</a>
+</nav>
+
+<div class="container">
+    <h2>Application Features</h2>
+    
+    <h3>Secure Authentication</h3>
+    <p>FaceVault employs a robust multi-factor authentication system:</p>
+    <ul>
+        <li><strong>Username/Password Login:</strong> Standard credentials for initial access.</li>
+        <li><strong>Face Recognition 2FA:</strong> Biometric verification required for critical actions like file description.</li>
+        <li><strong>Liveness Detection:</strong> Prevents spoofing attacks by ensuring the user is present and real (e.g., blink detection).</li>
+    </ul>
+
+    <h3>End-to-End Encryption</h3>
+    <p>Your data is protected with state-of-the-art encryption:</p>
+    <ul>
+        <li><strong>Client-Side Encryption:</strong> Files are encrypted in the browser using AES-GCM before upload.</li>
+        <li><strong>RSA Key Exchange:</strong> Asymmetric encryption (RSA-OAEP) is used to securely share file keys.</li>
+        <li><strong>Zero-Knowledge:</strong> The server only stores encrypted data and public keys. It never sees your private key or raw file content.</li>
+    </ul>
+
+    <h3>File Management</h3>
+    <p>Comprehensive tools to manage your secure documents:</p>
+    <ul>
+        <li><strong>Secure Uploads:</strong> Drag-and-drop interface for encrypting and uploading files.</li>
+        <li><strong>Encrypted Downloads:</strong> Files are decrypted on-the-fly in your browser after biometric verification.</li>
+        <li><strong>Auto-Delete:</strong> Option to automatically delete files after a certain period or upon access.</li>
+        <li><strong>File Organization:</strong> View and manage specific files with metadata support.</li>
+    </ul>
+
+    <h3>Modern & Clean UI</h3>
+    <p>Built with user experience in mind:</p>
+    <ul>
+        <li><strong>Responsive Design:</strong> seamless experience across desktop and tablet devices.</li>
+        <li><strong>Real-time Feedback:</strong> Progress bars for encryption/upload and visual cues for face recognition.</li>
+        <li><strong>Dashboard Statistics:</strong> Overview of your storage usage and file count.</li>
+    </ul>
+</div>
+
+<footer>
+    <p>&copy; 2025 FaceVault Project. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

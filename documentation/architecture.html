@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture - FaceVault Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>System Architecture</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="api_docs.html">API Docs</a>
+        <a href="packages.html">Packages</a>
+        <a href="installation.html">Installation</a>
+        <a href="usage.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+    </nav>
+
+    <div class="container">
+        <h2>Overview</h2>
+        <p>FaceVault is a secure file encryption and decryption web application that uses face recognition as a
+            second-factor authentication mechanism. The system implements end-to-end encryption with client-side key
+            management and biometric-based key unlocking.</p>
+
+        <h2>System Components</h2>
+
+        <h3>1. Frontend Application</h3>
+        <ul>
+            <li><strong>Technologies:</strong> React with TypeScript, Tailwind CSS, Wouter, TanStack Query.</li>
+            <li><strong>Responsibilities:</strong> UI, Face enrollment/auth, Client-side encryption/decryption, Key
+                management.</li>
+        </ul>
+
+        <h3>2. Face Detection and Recognition</h3>
+        <ul>
+            <li><strong>Technologies:</strong> face-api.js, MediaStream API.</li>
+            <li><strong>Responsibilities:</strong> Face enrollment, Liveness detection, Face authentication, Face
+                descriptor generation.</li>
+        </ul>
+
+        <h3>3. Cryptographic Operations</h3>
+        <ul>
+            <li><strong>Technologies:</strong> Web Crypto API (RSA-OAEP, AES-GCM, PBKDF2).</li>
+            <li><strong>Responsibilities:</strong> Key generation, Key wrapping/unwrapping, File encryption/decryption.
+            </li>
+        </ul>
+
+        <h3>4. Local Storage</h3>
+        <ul>
+            <li><strong>Technologies:</strong> IndexedDB.</li>
+            <li><strong>Responsibilities:</strong> Storing face templates and wrapped private keys locally.</li>
+        </ul>
+
+        <h3>5. Backend API Server</h3>
+        <ul>
+            <li><strong>Technologies:</strong> Node.js, Express.js, Passport.js.</li>
+            <li><strong>Responsibilities:</strong> User management, Public key storage, File metadata storage, Rate
+                limiting.</li>
+        </ul>
+
+        <h3>6. Database</h3>
+        <ul>
+            <li><strong>Technologies:</strong> PostgreSQL with Drizzle ORM.</li>
+            <li><strong>Responsibilities:</strong> Storing user accounts, public keys, and encrypted file metadata.</li>
+        </ul>
+
+        <h3>7. File Storage</h3>
+        <ul>
+            <li><strong>Responsibilities:</strong> Storage of encrypted file blobs.</li>
+        </ul>
+
+        <h2>Data Flow</h2>
+
+        <h3>User Registration</h3>
+        <ol>
+            <li>User provides credentials.</li>
+            <li>Client generates RSA key pair.</li>
+            <li>User enrolls face; Private key is wrapped with face-derived Key Encryption Key (KEK).</li>
+            <li>Public key and wrapped private key stored on server.</li>
+            <li>Face templates stored locally in IndexedDB.</li>
+        </ol>
+
+        <h3>File Encryption</h3>
+        <ol>
+            <li>Client generates random AES key.</li>
+            <li>File is encrypted with AES key.</li>
+            <li>AES key is encrypted with user's public key.</li>
+            <li>Encrypted file and metadata sent to server.</li>
+        </ol>
+
+        <h3>File Decryption</h3>
+        <ol>
+            <li>Server returns encrypted file and metadata.</li>
+            <li>User performs face authentication to derive KEK.</li>
+            <li>KEK unwraps private key.</li>
+            <li>Private key decrypts AES key.</li>
+            <li>AES key decrypts file content.</li>
+        </ol>
+
+        <h2>Security Model</h2>
+
+        <h3>Zero-Knowledge Architecture</h3>
+        <ul>
+            <li>Private keys never leave the client in plaintext.</li>
+            <li>Server never has access to face templates.</li>
+            <li>All encryption/decryption happens client-side.</li>
+        </ul>
+
+        <h3>Key Management</h3>
+        <ul>
+            <li>Asymmetric keys generated client-side.</li>
+            <li>Private keys wrapped with biometric-derived KEK.</li>
+            <li>Public keys stored on server for file encryption.</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 FaceVault Project. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
