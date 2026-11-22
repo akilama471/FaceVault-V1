@@ -183,3 +183,11 @@ For a complete list of third-party dependencies and their licenses, see [THIRD-P
 ## Disclaimer
 
 This is a demonstration project for educational purposes. While it implements strong security measures, it has not been audited by security professionals. Use at your own risk in production environments.
+
+---
+
+<div align="center">
+
+Made with ❤️ by [Akila Madhushanka](https://github.com/akilama471)
+
+</div>
